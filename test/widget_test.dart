@@ -16,7 +16,7 @@ void main() {
     await tester.pumpWidget(const GravityApp());
 
     expect(find.text('Gravity Ball · Flutter'), findsOneWidget);
-    expect(find.text('Gravity Ball'), findsOneWidget);
+    expect(find.text('GRAVITY BALL'), findsOneWidget);
     expect(find.text('Jugar / continuar'), findsOneWidget);
     expect(find.textContaining('Z: 0.0 m/s²'), findsOneWidget);
   });
