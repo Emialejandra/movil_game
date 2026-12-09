@@ -45,6 +45,28 @@ En Gravity Ball, los valores obtenidos del acelerómetro se utilizan para contro
 
 De esta manera, el jugador puede controlar la pelota de forma interactiva sin depender exclusivamente de botones táctiles.
 
+## Capturas del videojuego
+
+Las capturas se muestran en recuadros con bordes redondeados:
+
+<p align="center">
+  <img src="docs/evidences/inicio.jpeg" alt="Menú principal de Gravity Ball" width="240" style="border-radius: 16px; border: 2px solid #7c3aed;" />
+  <img src="docs/evidences/inicio_controlManual.jpeg" alt="Controles manuales" width="240" style="border-radius: 16px; border: 2px solid #7c3aed;" />
+  <img src="docs/evidences/nivel_1.jpeg" alt="Nivel 1" width="240" style="border-radius: 16px; border: 2px solid #7c3aed;" />
+</p>
+
+<p align="center">
+  <img src="docs/evidences/nivel_1_terminado.jpeg" alt="Nivel 1 completado" width="240" style="border-radius: 16px; border: 2px solid #7c3aed;" />
+  <img src="docs/evidences/nivel_2.jpeg" alt="Nivel 2" width="240" style="border-radius: 16px; border: 2px solid #7c3aed;" />
+  <img src="docs/evidences/nivel_2_terminado.jpeg" alt="Nivel 2 completado" width="240" style="border-radius: 16px; border: 2px solid #7c3aed;" />
+</p>
+
+<p align="center">
+  <img src="docs/evidences/nivel_3.jpeg" alt="Nivel 3" width="240" style="border-radius: 16px; border: 2px solid #7c3aed;" />
+  <img src="docs/evidences/game_over.jpeg" alt="Pantalla de fin de partida" width="240" style="border-radius: 16px; border: 2px solid #7c3aed;" />
+  <img src="docs/evidences/fin_del_juego.jpeg" alt="Victoria final" width="240" style="border-radius: 16px; border: 2px solid #7c3aed;" />
+</p>
+
 **Paquete utilizado:**
 
 `sensors_plus`
@@ -221,9 +243,9 @@ Además, la implementación de niveles, obstáculos, monedas, escudos y un siste
 
 ## 9. APK
 
-Link en el cual se encuentra adjunta la APK para descargar: 
+En el siguiente enlace se encuentra disponible la APK para descargar:
 
-https://epnecuador-my.sharepoint.com/:u:/r/personal/emilia_tana_epn_edu_ec/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Femilia%5Ftana%5Fepn%5Fedu%5Fec%2FDocuments%2FGravity%5FBall%5FETana%2Eapk&parent=%2Fpersonal%2Femilia%5Ftana%5Fepn%5Fedu%5Fec%2FDocuments&share=cQp0mxhfc0cBRZRXi89MeLczEgUDazbOYqHr5kmod7mE1GqLiQ
+Descargar Gravity Ball APK
 
 ---
 
