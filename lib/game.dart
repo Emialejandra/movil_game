@@ -255,6 +255,10 @@ class GravityGame {
         // Preparar el siguiente nivel.
         level++;
         targetsCollected = 0;
+
+        // Recuperar las tres vidas al pasar de nivel.
+        lives = 3;
+
         transitioning = true;
 
         createLevel();

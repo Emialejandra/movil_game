@@ -1,247 +1,233 @@
-# 🎮 Gravity Ball — Flutter
+# Gravity Ball 
 
-![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white) ![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white) ![Android](https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white)
+## 1. Descripción del videojuego
 
-Proyecto didáctico de **Desarrollo de Aplicaciones Móviles**. Aprende a utilizar los sensores de un teléfono Android mediante un videojuego desarrollado con Flutter y Dart.
+**Gravity Ball** es un videojuego desarrollado en Flutter que permite controlar una pelota mediante el movimiento físico del dispositivo móvil, utilizando los sensores integrados del teléfono.
 
-El objetivo es controlar una bolita inclinando el celular, recoger objetivos verdes y evitar obstáculos rojos.
+El objetivo principal es desplazar la pelota por diferentes escenarios, recolectar objetivos y monedas, evitar obstáculos y completar los tres niveles disponibles.
 
-## 📚 Contenido
+El videojuego incorpora elementos interactivos que hacen que la experiencia sea más dinámica, como escudos de protección, un sistema de puntuación, vidas limitadas y escenarios visualmente diferenciados.
 
-- [Funcionalidades](#funcionalidades)
-- [Instalación](#instalación)
-- [Generar la APK](#generar-la-apk)
-- [Arquitectura](#arquitectura)
-- [Funcionamiento del sensor](#funcionamiento-del-sensor)
-- [Física del juego](#física-del-juego)
-- [Pruebas](#pruebas)
-- [Retos del taller](#retos-del-taller)
+### Objetivo del videojuego
 
-## Funcionalidades
+El jugador debe completar los tres niveles recolectando cinco objetivos verdes en cada uno, evitando las colisiones con los obstáculos y administrando correctamente sus vidas.
 
-| Elemento | Comportamiento |
-|---|---|
-| 🟠 Bolita | Se mueve según la inclinación del dispositivo |
-| 🟢 Objetivo | Otorga 10 puntos y cambia de posición |
-| 🟥 Obstáculos | Restan una vida y devuelven la bolita al centro |
-| ❤️ Vidas | Tres por partida |
-| Bordes | Rebote con pérdida de velocidad |
-| Vibración | Retroalimentación háptica al recoger objetivos o chocar |
-| Control manual | Flechas táctiles para probar sin sensor |
-| Ciclo de vida | Pausa al salir de la aplicación |
+Al completar un nivel, el juego prepara automáticamente el siguiente escenario y restaura las tres vidas del jugador.
 
-## Instalación
+### Características principales
 
-### 1. Requisitos
+- Control de movimiento mediante el sensor de acelerómetro.
+- Controles manuales para mover la pelota.
+- Tres niveles con escenarios y colores diferentes.
+- Sistema de vidas, puntuación y monedas.
+- Objetivos verdes que permiten avanzar de nivel.
+- Escudos que protegen al jugador de una colisión.
+- Obstáculos que aumentan la dificultad.
+- Pantallas de transición entre niveles.
+- Sistema de victoria y reinicio de partida.
 
-- Flutter SDK estable con Dart 3.4 o superior (dentro de la serie 3.x).
-- Android Studio, Android SDK y herramientas de plataforma.
-- Git y un dispositivo Android o emulador.
-- Plugins Flutter y Dart si se utiliza Android Studio como editor.
+## 2. Sensores utilizados
 
-Comprueba el entorno:
+### Acelerómetro
 
-```bash
-flutter doctor -v
-flutter doctor --android-licenses
+El videojuego utiliza el **acelerómetro** del dispositivo móvil mediante el paquete `sensors_plus`.
+
+Este sensor permite detectar los cambios de aceleración en los ejes X, Y y Z cuando el usuario inclina o mueve el teléfono.
+
+En Gravity Ball, los valores obtenidos del acelerómetro se utilizan para controlar la dirección y el movimiento de la pelota dentro del escenario.
+
+**Funcionamiento:**
+
+1. El dispositivo detecta el movimiento mediante el acelerómetro.
+2. La aplicación recibe los valores de aceleración.
+3. Los datos se utilizan para calcular la dirección del movimiento.
+4. La pelota se desplaza dentro del escenario según la inclinación del dispositivo.
+
+De esta manera, el jugador puede controlar la pelota de forma interactiva sin depender exclusivamente de botones táctiles.
+
+**Paquete utilizado:**
+
+`sensors_plus`
+
+Documentación: https://pub.dev/packages/sensors_plus
+
+## 3. Arquitectura de la solución
+
+El proyecto utiliza una arquitectura sencilla basada en la separación de responsabilidades, diferenciando la lógica del videojuego de la interfaz gráfica.
+
+### Estructura del proyecto
+
+```text
+flutter_gravity_ball/
+│
+├── android/
+├── ios/
+├── lib/
+│   ├── main.dart
+│   └── game.dart
+│
+├── test/
+│   └── widget_test.dart
+│
+├── assets/
+├── pubspec.yaml
+├── pubspec.lock
+└── README.md
 ```
 
-### 2. Clonar el repositorio
+### Descripción de los archivos principales
+
+**main.dart — Interfaz y funcionamiento visual**
+
+Contiene la aplicación principal y se encarga de:
+
+- Mostrar el menú inicial.
+- Presentar los elementos visuales del videojuego.
+- Dibujar la pelota, los objetivos, las monedas y los obstáculos.
+- Mostrar el marcador, las vidas y el nivel actual.
+- Gestionar los controles manuales y la información recibida del sensor.
+- Controlar las transiciones entre niveles, las pausas y las pantallas finales.
+
+**game.dart — Lógica del videojuego**
+
+Contiene la clase `GravityGame`, responsable de administrar:
+
+- El movimiento y la velocidad de la pelota.
+- Las colisiones con los obstáculos.
+- La recolección de objetivos y monedas.
+- La generación de posiciones aleatorias.
+- El funcionamiento de los escudos.
+- El sistema de puntuación y vidas.
+- La progresión de los tres niveles.
+- Las condiciones de victoria y derrota.
+
+**pubspec.yaml — Configuración y dependencias**
+
+Contiene la configuración del proyecto y los paquetes necesarios para su funcionamiento.
+
+### Flujo de funcionamiento
+
+1. El usuario inicia el videojuego.
+2. La aplicación muestra el menú principal.
+3. Al comenzar, se inicializa el primer nivel.
+4. El acelerómetro proporciona los datos de movimiento.
+5. La lógica del juego actualiza la posición de la pelota.
+6. Se detectan las colisiones y los objetos recolectados.
+7. Al conseguir cinco objetivos, se habilita el siguiente nivel.
+8. Después de completar los tres niveles, se muestra la pantalla de victoria.
+
+## 4. Tecnologías y herramientas utilizadas
+
+| Tecnología | Función |
+|---|---|
+| Flutter | Desarrollo de la aplicación móvil. |
+| Dart | Lenguaje de programación. |
+| Material UI | Componentes de interfaz. |
+| sensors_plus | Lectura de los sensores del dispositivo. |
+| Android Studio / SDK | Herramientas para compilar la aplicación Android. |
+| Visual Studio Code | Edición y desarrollo del proyecto. |
+
+## 5. Instrucciones de instalación y ejecución
+
+### Requisitos previos
+
+Para ejecutar el proyecto se necesita:
+
+- Flutter SDK instalado.
+- Dart SDK.
+- Android Studio o Visual Studio Code.
+- Android SDK configurado.
+- Un dispositivo Android físico o un emulador compatible.
+
+### Paso 1. Obtener el proyecto
+
+Clonar el repositorio:
 
 ```bash
-git clone https://github.com/jzaldumbide/flutter_gravity_ball.git
+git clone URL_DEL_REPOSITORIO
+```
+
+Ingresar a la carpeta:
+
+```bash
 cd flutter_gravity_ball
 ```
 
-### 3. Preparar el proyecto
+### Paso 2. Instalar las dependencias
 
-Si la carpeta `android/` ya existe, ejecuta únicamente `flutter pub get`. Si no existe, genera la configuración nativa con el SDK instalado:
-
-**macOS / Linux**
+Ejecutar:
 
 ```bash
-bash preparar.sh
-```
-
-**Windows (PowerShell)**
-
-```powershell
-.\preparar.bat
-```
-
-Si no están disponibles los scripts, el equivalente es:
-
-```bash
-flutter create --platforms=android --org ec.edu.taller --project-name flutter_gravity_ball .
 flutter pub get
 ```
 
-No uses `--overwrite`: conserva los archivos Dart existentes. Abre la carpeta raíz del proyecto, no solamente `android/`, desde Android Studio o VS Code.
+### Paso 3. Verificar la configuración
 
-### 4. Ejecutar en el celular
-
-1. Activa las opciones de desarrollador y la depuración USB en Android.
-2. Conecta el teléfono mediante un cable de datos y acepta la autorización de depuración.
-3. Ejecuta:
+Ejecutar:
 
 ```bash
-flutter devices
+flutter doctor
+```
+
+Este comando permite comprobar que Flutter y las herramientas necesarias estén correctamente configuradas.
+
+### Paso 4. Ejecutar el videojuego
+
+Conectar un dispositivo Android o iniciar un emulador y ejecutar:
+
+```bash
 flutter run
 ```
 
-Si hay varios dispositivos, utiliza `flutter run -d ID_DEL_DISPOSITIVO`.
+**Nota:** Para probar el control mediante inclinación, se recomienda utilizar un dispositivo Android físico con acelerómetro. El comportamiento del sensor puede variar en los emuladores.
 
-Pulsa **Jugar / continuar**, inclina suavemente el teléfono y observa el movimiento. Para el emulador, activa **Control manual** y mantén pulsadas las flechas.
+## 6. Generación del APK
 
-## Generar la APK
-
-Para una prueba local:
-
-```bash
-flutter build apk --debug
-```
-
-Archivo resultante: `build/app/outputs/flutter-apk/app-debug.apk`.
-
-Para generar una compilación optimizada:
+Para generar la versión instalable de Android en modo release, ejecutar:
 
 ```bash
 flutter build apk --release
 ```
 
-Archivo resultante: `build/app/outputs/flutter-apk/app-release.apk`. Para distribución formal configura una clave de firma propia.
-
-Instala la APK de depuración con el teléfono conectado:
-
-```bash
-adb install -r build/app/outputs/flutter-apk/app-debug.apk
-```
-
-## Arquitectura
-
-```mermaid
-flowchart TD
-    A[Acelerómetro Android] --> B[sensors_plus]
-    B --> C[Stream de eventos]
-    M[Control manual] --> D[GamePage: inclinación]
-    C --> D
-    T[Ticker: tiempo entre cuadros] --> E[GravityGame.step]
-    D --> E
-    E --> F[Posición, velocidad, colisiones y puntaje]
-    F --> G[setState]
-    G --> H[CustomPainter / Canvas]
-    F --> I[HapticFeedback]
-```
-
-### Estructura del código
+Una vez finalizada la compilación, el archivo APK se encontrará en:
 
 ```text
-flutter_gravity_ball/
-├── lib/
-│   ├── main.dart       # Interfaz, sensores, animación y dibujo
-│   └── game.dart       # Motor y reglas del juego
-├── test/
-│   └── game_test.dart  # Pruebas del motor
-├── android/            # Plataforma generada por Flutter
-├── pubspec.yaml        # Dependencias
-├── preparar.sh         # Preparación macOS/Linux
-├── preparar.bat        # Preparación Windows
-└── README.md
+build/app/outputs/flutter-apk/app-release.apk
 ```
 
-`GravityApp` configura Material 3. `GamePage` es un `StatefulWidget` que administra el sensor y el ciclo de vida. `GravityGame` separa las reglas de la interfaz. `GamePainter` dibuja el escenario utilizando `Canvas`.
+Este archivo puede transferirse a un dispositivo Android para instalar y probar el videojuego.
 
-## Funcionamiento del sensor
+## 7. Pruebas y validación
 
-El proyecto utiliza [`sensors_plus`](https://pub.dev/packages/sensors_plus), declarado en `pubspec.yaml` como `^6.1.2`.
+Durante el desarrollo se realizaron las siguientes verificaciones:
 
-El acelerómetro mide aceleración en m/s², incluyendo la componente gravitatoria. No mide directamente el ángulo de inclinación; cuando el teléfono está relativamente quieto, la gravedad proyectada sobre sus ejes permite aproximar la inclinación.
+- Análisis estático del código mediante `flutter analyze`.
+- Pruebas automatizadas mediante `flutter test`.
+- Verificación del movimiento de la pelota.
+- Comprobación de las colisiones y el sistema de vidas.
+- Validación de la recolección de objetivos y monedas.
+- Comprobación de las transiciones entre los tres niveles.
+- Verificación de la restauración de las tres vidas al avanzar de nivel.
+- Generación de la aplicación Android mediante APK release.
 
-```dart
-subscription = accelerometerEventStream(
-  samplingPeriod: SensorInterval.gameInterval,
-).listen((e) {
-  if (!manual) tilt = Offset(-e.x, e.y);
-});
-```
+## 8. Conclusión
 
-| Eje | Interpretación |
-|---|---|
-| X | Horizontal del dispositivo |
-| Y | Vertical del dispositivo |
-| Z | Perpendicular a la pantalla |
+Gravity Ball demuestra la aplicación práctica de Flutter y Dart en el desarrollo de videojuegos móviles, integrando el uso de sensores físicos para mejorar la interacción entre el usuario y la aplicación.
 
-Se invierte X para adaptar el movimiento a las coordenadas de dibujo en orientación vertical. El juego usa X e Y; Z no interviene. No requiere permiso de ubicación. Los movimientos bruscos también afectan la lectura.
+El proyecto permite comprender cómo obtener datos del acelerómetro, procesar movimientos, administrar estados de juego, detectar colisiones y organizar la lógica de una aplicación mediante clases y responsabilidades diferenciadas.
 
-La suscripción se cancela en `dispose()` y se pausa cuando la aplicación pasa a segundo plano.
+Además, la implementación de niveles, obstáculos, monedas, escudos y un sistema de vidas permite desarrollar una experiencia interactiva y progresiva para el usuario.
 
-## Física del juego
 
-El motor utiliza integración discreta: actualiza velocidad y posición en cada cuadro, considerando el tiempo transcurrido (`dt`).
+## 9. APK
 
-```dart
-velocity = (velocity + tilt * (95 * dt))
-    * pow(.97, dt * 60).toDouble();
-var p = ball + velocity * dt;
-```
+Link en el cual se encuentra adjunta la APK para descargar: 
 
-- `95`: factor de sensibilidad.
-- `.97`: amortiguación que simula fricción.
-- `450`: límite de velocidad en píxeles lógicos por segundo.
-- `.65`: factor de restitución al rebotar.
-
-La colisión con un obstáculo rectangular se calcula buscando el punto del rectángulo más cercano al centro de la bolita y comparando la distancia con su radio. Para los objetivos circulares se compara la distancia entre centros con la suma de radios.
-
-## Kotlin nativo vs. Flutter
-
-| Concepto | Kotlin Android | Flutter |
-|---|---|---|
-| Lenguaje | Kotlin | Dart |
-| Sensor | SensorManager | sensors_plus |
-| Eventos | SensorEventListener | StreamSubscription |
-| Dibujo | View / Canvas | CustomPainter / Canvas |
-| Redibujado | invalidate() | setState() |
-| Ciclo de vida | onResume / onPause | WidgetsBindingObserver |
-| Vibración | Vibrator | HapticFeedback |
-
-## Pruebas
-
-```bash
-flutter analyze
-flutter test
-```
-
-Prueba también en un celular físico: inclinación en cuatro direcciones, rebotes, suma de puntos, pérdida de vidas, reinicio y pausa al cambiar de aplicación.
-
-### Solución de problemas
-
-| Problema | Acción |
-|---|---|
-| No aparece el celular | Revisar cable, autorización USB y `flutter devices` |
-| Faltan archivos Gradle | Generar `android/` siguiendo el paso 3 |
-| Dependencias sin resolver | Ejecutar `flutter pub get` y revisar `flutter doctor -v` |
-| Sensor no disponible | Activar el control manual |
-| APK no instala | Revisar versión de Android, firma y espacio disponible |
-
-## Retos del taller
-
-| Nivel | Actividad |
-|---|---|
-| Básico | Cambiar colores, radios y sensibilidad |
-| Básico | Mostrar la velocidad de la bolita |
-| Intermedio | Incorporar niveles y nuevos obstáculos |
-| Intermedio | Agregar un temporizador y dificultad progresiva |
-| Avanzado | Guardar el récord localmente y añadir calibración del sensor |
-
-**Entregable sugerido:** repositorio GitHub con el código modificado, descripción de los cambios, capturas de pantalla y video de funcionamiento en un celular.
-
-## Recursos
-
-- [Documentación de Flutter](https://docs.flutter.dev/)
-- [Dart](https://dart.dev/)
-- [sensors_plus](https://pub.dev/packages/sensors_plus)
-- [Sensores de Android](https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview)
+https://epnecuador-my.sharepoint.com/:u:/r/personal/emilia_tana_epn_edu_ec/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Femilia%5Ftana%5Fepn%5Fedu%5Fec%2FDocuments%2FGravity%5FBall%5FETana%2Eapk&parent=%2Fpersonal%2Femilia%5Ftana%5Fepn%5Fedu%5Fec%2FDocuments&share=cQp0mxhfc0cBRZRXi89MeLczEgUDazbOYqHr5kmod7mE1GqLiQ
 
 ---
 
-**Autor:** Juan Pablo Zaldumbide · Material didáctico de Desarrollo de Aplicaciones Móviles.
+**Proyecto académico:** Gravity Ball  
+**Plataforma:** Android  
+**Framework:** Flutter  
+**Lenguaje:** Dart
